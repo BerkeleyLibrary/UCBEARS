@@ -46,12 +46,13 @@ RSpec.describe 'Health Checks', type: :request do
 
       before do
         # Apparently OkComputer wraps 'check' inside 'run'.
-        # By stubbing 'run' on any ActiveRecordCheck, we take total control.
-        allow_any_instance_of(OkComputer::ActiveRecordCheck).to receive(:run) do |instance|
+        # By stubbing 'run' on the ActiveRecordCheck, we take total control.
+        check = OkComputer::Registry.fetch('database')
+        allow(check).to receive(:run) do
           # Manually set the internal state of the check to 'failed'
-          instance.instance_variable_set(:@failure_occurred, true)
-          instance.instance_variable_set(:@message, 'DB Connection Error')
-          instance
+          check.instance_variable_set(:@failure_occurred, true)
+          check.instance_variable_set(:@message, 'DB Connection Error')
+          check
         end
 
         # Ensure the collection sees a failure:
