@@ -1,13 +1,13 @@
 module HealthChecks
   class LoginCheck < OkComputer::Check
     def check
-      opts = {
+      res = Rack::MockRequest.new(Rails.application).get(
+        '/login',
         'HTTP_HOST' => 'localhost',
         'HTTPS' => 'on',
-      }
-      response = Rack::MockRequest.new(Rails.application).get('/login', **opts)
-      mark_message "GET /login returned status #{response.status}"
-      mark_failure unless response.status == 200
+      )
+      mark_message "GET /login returned status #{res.status}"
+      mark_failure unless res.successful?
     rescue StandardError => e
       mark_message "GET /login failed: #{e.class.name}"
       mark_failure
