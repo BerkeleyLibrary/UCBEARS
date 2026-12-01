@@ -12,6 +12,7 @@ services:
     environment: &app-environment
       LIT_LENDING_ROOT: spec/data/lending
       LIT_IIIF_BASE_URL: http://iipsrv.test/iiif/
+      RAILS_ENV: ${RAILS_ENV:-development}
     init: true
     networks:
       default:

@@ -2,6 +2,8 @@
 
 module HealthChecks
   CHECK_FILES = %w[
+    database_migrations_check
+    login_check
     iiif_item_check
     iiif_server_check
     lending_root_path
